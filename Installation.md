@@ -31,4 +31,5 @@
 </autofac>
 ```
 * 6 - Add @Browser:Chrome to your feature file.
-* 7 - Enjoy 🙋
+* 7 - Get and use **IWebDriver** instance `Browser.Current` from `Baseclass.Contrib.SpecFlow.Selenium.NUnit.Bindings` namespace
+* 8 - Enjoy 🙋
