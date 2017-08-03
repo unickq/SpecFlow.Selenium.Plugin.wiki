@@ -1,6 +1,6 @@
 # Installation:
 
-* 1 - Download latest build from Nuget ![NuGet This app ](http://flauschig.ch/nubadge.php?id=Baseclass.Contrib.SpecFlow.Selenium.NUnit.New)
+* 1 - Download latest build from Nuget ![NuGet This app ](http://flauschig.ch/nubadge.php?id=Unickq.SeleniumHelper)
 
 * 2 - Create App.config
 * 3 - Add following config sections to config  
@@ -13,10 +13,10 @@
 * 4 - Add specFlow parameters to config
 ```
 <specFlow>
-    <unitTestProvider name="SeleniumNUnit" />
+    <unitTestProvider name="UnickqNUnit" />
+    <generator allowDebugGeneratedFiles="true" markFeaturesParallelizable="true"/>
     <plugins>
-      <add name="Baseclass.Contrib.SpecFlow.Selenium.NUnit"
-           path="%PATH_WITH_PLUGIN_DLL%" />
+      <add name="Unickq.SeleniumHelper" path="..\SpecflowSelenium\bin\Release" />
     </plugins>
 </specFlow>
 ```
@@ -31,5 +31,20 @@
 </autofac>
 ```
 * 6 - Add @Browser:Chrome to your feature file.
-* 7 - Get and use **IWebDriver** instance `Browser.Current` from `Baseclass.Contrib.SpecFlow.Selenium.NUnit.Bindings` namespace
+* 7.1 - Get and use **IWebDriver** instance ```ScenarioContext.Get<IWebDriver>("Driver")``` from **static** scenario context. 
+* 7.2 - Create basic class for step binding classes if you want to use Parallelizable attributes in tests.
+```
+    public class SeleniumHelperBinding
+    {
+        protected readonly ScenarioContext ScenarioContext;
+        protected readonly IWebDriver Browser;
+
+        protected SeleniumHelperBinding(ScenarioContext scenarioContext)
+        {
+            if (scenarioContext == null) throw new ArgumentNullException("scenarioContext");
+            ScenarioContext = scenarioContext;
+                Browser = scenarioContext.Get<IWebDriver>("Driver");
+        }
+    }
+```
 * 8 - Enjoy 🙋
