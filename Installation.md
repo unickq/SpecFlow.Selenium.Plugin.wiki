@@ -13,7 +13,7 @@
 * 4 - Add specFlow parameters to config
 ```
 <specFlow>
-    <unitTestProvider name="UnickqNUnit" />
+    <unitTestProvider name="Unickq.SeleniumHelper" />
     <generator allowDebugGeneratedFiles="true" markFeaturesParallelizable="true"/>
     <plugins>
       <add name="Unickq.SeleniumHelper" path="..\SpecflowSelenium\bin\Release" />
@@ -43,7 +43,7 @@
         {
             if (scenarioContext == null) throw new ArgumentNullException("scenarioContext");
             ScenarioContext = scenarioContext;
-                Browser = scenarioContext.Get<IWebDriver>("Driver");
+            Browser = scenarioContext.GetWebDriver();
         }
     }
 ```
