@@ -39,7 +39,10 @@
 </autofac>
 ```
 * 6 - Add @Browser:Chrome to your feature file.
-* 7.1 - Get and use **IWebDriver** instance ```ScenarioContext.Get<IWebDriver>("Driver")``` from **static** scenario context. 
+* 7.1 - Get and use **IWebDriver** instance 
+```csharp
+ScenarioContext.Get<IWebDriver>("Driver")
+``` from **static** scenario context. 
 * 7.2 - Create basic class for step binding classes if you want to use Parallelizable attributes in tests.
 ```csharp
     public class SeleniumHelperBinding
